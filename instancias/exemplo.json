@@ -1,0 +1,26 @@
+{
+  "compatibilidade": {
+    "palestra": ["auditório"],
+    "workshop": ["auditório", "sala de aula"],
+    "roda de conversa": ["sala de aula"],
+    "minicurso": ["sala de aula", "laboratório"]
+  },
+  "atividades": [
+    {"tipo": "palestra", "duracao": 60},
+    {"tipo": "palestra", "duracao": 45},
+    {"tipo": "palestra", "duracao": 30},
+    {"tipo": "workshop", "duracao": 90},
+    {"tipo": "workshop", "duracao": 60},
+    {"tipo": "roda de conversa", "duracao": 30},
+    {"tipo": "roda de conversa", "duracao": 90},
+    {"tipo": "minicurso", "duracao": 180},
+    {"tipo": "minicurso", "duracao": 120},
+    {"tipo": "minicurso", "duracao": 120}
+  ],
+  "salas_dia": [
+    {"tipo": "auditório", "janela": 480, "custo_fixo": 1000, "custo_minuto": 1},
+    {"tipo": "sala de aula", "janela": 480, "custo_fixo": 600, "custo_minuto": 2},
+    {"tipo": "sala de aula", "janela": 240, "custo_fixo": 400, "custo_minuto": 2},
+    {"tipo": "laboratório", "janela": 480, "custo_fixo": 800, "custo_minuto": 3}
+  ]
+}
