@@ -1,0 +1,16 @@
+instancia,solver,reforcos,threads,semente,status,objetivo,limitante,gap,gap_comum,nos,tempo,salas_abertas
+teste_grande.json,Gurobi 13.0,preprocessamento+desigualdades+simetria,1,1,ótima,41164.0,41164.0,0.0,0.0,2024.0,3.6730527877807617,23
+teste_grande.json,SCIP 10.0,preprocessamento+desigualdades+simetria,1,1,limite de tempo (com solução),41209.0,41160.63541666667,0.0011750203281299396,0.001173641275772974,35546,300.000293,23
+teste_grande.json,Gurobi 13.0,preprocessamento+desigualdades+simetria,1,2,ótima,41164.0,41164.0,0.0,0.0,589.0,3.296600103378296,23
+teste_grande.json,SCIP 10.0,preprocessamento+desigualdades+simetria,1,2,limite de tempo (com solução),41678.0,41164.0,0.012486638810611213,0.012332645520418446,42758,300.000165,24
+teste_grande.json,Gurobi 13.0,preprocessamento+desigualdades+simetria,1,3,ótima,41164.0,41164.0,0.0,0.0,1.0,1.1268579959869385,23
+teste_grande.json,SCIP 10.0,preprocessamento+desigualdades+simetria,1,3,ótima,41164.0,41164.0,0.0,0.0,17057,76.996521,23
+teste_grande.json,Gurobi 13.0,desigualdades+simetria,1,1,ótima,41164.0,41164.0,0.0,0.0,564.0,2.8677659034729004,23
+teste_grande.json,SCIP 10.0,desigualdades+simetria,1,1,limite de tempo (com solução),41164.0,41123.3125,0.0009894023007023084,0.0009884243513749878,72216,300.000171,23
+teste_grande.json,Gurobi 13.0,preprocessamento+simetria,1,1,ótima,41164.0,41164.0,0.0,0.0,10482.0,15.366376876831055,23
+teste_grande.json,SCIP 10.0,preprocessamento+simetria,1,1,ótima,41164.0,41164.0,0.0,0.0,71376,98.261383,23
+teste_grande.json,Gurobi 13.0,preprocessamento+desigualdades,1,1,ótima,41164.0,41164.0,0.0,0.0,4833.0,10.143464088439941,23
+teste_grande.json,SCIP 10.0,preprocessamento+desigualdades,1,1,limite de tempo (com solução),42190.0,41122.29166666667,0.025964222567848826,0.025307142292802287,33348,300.000265,24
+teste_grande.json,Gurobi 13.0,nenhum,1,1,ótima,41164.0,41164.0,0.0,0.0,1.0,0.2844729423522949,23
+teste_grande.json,SCIP 10.0,nenhum,1,1,limite de tempo (com solução),41169.0,41100.489583333336,0.001666900257422868,0.0016641263248236354,71950,300.000206,23
+teste_grande.json,Gurobi 13.0,preprocessamento+desigualdades+simetria,padrão,1,ótima,41164.0,41164.0,0.0,0.0,5291.0,6.56476902961731,23

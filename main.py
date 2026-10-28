@@ -1,7 +1,7 @@
 """Resolve uma instância com Gurobi e SCIP e compara os resultados.
 
 Uso:  python main.py [caminho.json] [--sem-preprocessamento] [--sem-desigualdades]
-                     [--sem-simetria] [--limite-tempo SEGUNDOS]
+                     [--sem-simetria] [--limite-tempo SEGUNDOS] [--threads N] [--semente S]
 
 Sem caminho, usa instancias/exemplo.json (exemplo ilustrativo do relatório).
 """
@@ -26,10 +26,12 @@ def imprimir_lado_a_lado(inst, resultados):
     linhas = [
         ("Solver", [res["solver"] for res in resultados]),
         ("Variáveis x / y", [f"{numero(res['n_x'], 'd')} / {numero(res['n_y'], 'd')}" for res in resultados]),
+        ("Threads", [res["threads"] for res in resultados]),
         ("Status", [res["status"] for res in resultados]),
         ("Função objetivo", [numero(res["objetivo"], ".2f") for res in resultados]),
         ("Melhor limitante", [numero(res["limitante"], ".2f") for res in resultados]),
         ("Gap de otimalidade (%)", [numero(None if res["gap"] is None else 100 * res["gap"], ".4f") for res in resultados]),
+        ("Nós explorados", [numero(res["nos"], ".0f") for res in resultados]),
         ("Tempo de processamento (s)", [numero(res["tempo"], ".4f") for res in resultados]),
         ("Salas-dia abertas", [str(res["abertas"]) if res["objetivo"] is not None else "-" for res in resultados]),
     ]
@@ -58,6 +60,8 @@ def main():
     ap.add_argument("--sem-desigualdades", action="store_true", help="não inclui x_ij <= y_j")
     ap.add_argument("--sem-simetria", action="store_true", help="não inclui a quebra de simetria")
     ap.add_argument("--limite-tempo", type=float, default=None, help="limite de tempo por solver, em segundos")
+    ap.add_argument("--threads", type=int, default=None, help="threads do Gurobi (o SCIP usa uma thread)")
+    ap.add_argument("--semente", type=int, default=None, help="semente aleatória dos dois solvers")
     args = ap.parse_args()
 
     try:
@@ -76,6 +80,8 @@ def main():
         "Reforços: "
         + ", ".join(f"{nome} [{'ligado' if ligado else 'desligado'}]" for nome, ligado in reforcos.items())
         + f". Limite de tempo: {'sem limite' if args.limite_tempo is None else f'{args.limite_tempo} s'}"
+        + f". Threads: {'padrão' if args.threads is None else args.threads}"
+        + f". Semente: {'padrão' if args.semente is None else args.semente}"
     )
 
     # Condições de viabilidade da Seção 2.5: se falharem, não há o que resolver.
@@ -88,7 +94,8 @@ def main():
     print("Condições de viabilidade: satisfeitas (são necessárias, mas não suficientes).\n")
 
     resultados = [
-        modelo.resolver(inst, limite_tempo=args.limite_tempo, **reforcos) for modelo in (modelo_gurobi, modelo_scip)
+        modelo.resolver(inst, limite_tempo=args.limite_tempo, threads=args.threads, semente=args.semente, **reforcos)
+        for modelo in (modelo_gurobi, modelo_scip)
     ]
     imprimir_lado_a_lado(inst, resultados)
     for res in resultados:

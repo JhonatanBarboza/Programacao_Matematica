@@ -1,0 +1,674 @@
+{
+ "compatibilidade": {
+  "palestra": [
+   "auditório"
+  ],
+  "workshop": [
+   "auditório",
+   "sala de aula"
+  ],
+  "roda de conversa": [
+   "sala de aula"
+  ],
+  "minicurso": [
+   "sala de aula",
+   "laboratório"
+  ]
+ },
+ "atividades": [
+  {
+   "tipo": "minicurso",
+   "duracao": 130
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 125
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 35
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 90
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 70
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 55
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 105
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 185
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 230
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 75
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 170
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 130
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 100
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 175
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 60
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 170
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 90
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 40
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 60
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 50
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 115
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 30
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 50
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 150
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 40
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 45
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 65
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 30
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 50
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 35
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 170
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 225
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 155
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 180
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 165
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 125
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 35
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 130
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 110
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 30
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 65
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 140
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 180
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 35
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 70
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 90
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 120
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 100
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 140
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 200
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 130
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 105
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 50
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 140
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 100
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 45
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 40
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 195
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 115
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 140
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 220
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 105
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 220
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 65
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 125
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 90
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 130
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 30
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 105
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 65
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 75
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 35
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 35
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 60
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 60
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 60
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 30
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 40
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 125
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 80
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 165
+  },
+  {
+   "tipo": "palestra",
+   "duracao": 55
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 65
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 55
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "roda de conversa",
+   "duracao": 50
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 60
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 165
+  },
+  {
+   "tipo": "workshop",
+   "duracao": 105
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 135
+  },
+  {
+   "tipo": "minicurso",
+   "duracao": 120
+  }
+ ],
+ "salas_dia": [
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 896,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 896,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 896,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 871,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 871,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 871,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 871,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 871,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 240,
+   "custo_fixo": 509,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 240,
+   "custo_fixo": 509,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 240,
+   "custo_fixo": 509,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 240,
+   "custo_fixo": 509,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 916,
+   "custo_minuto": 1
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 916,
+   "custo_minuto": 1
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 916,
+   "custo_minuto": 1
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 916,
+   "custo_minuto": 1
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 916,
+   "custo_minuto": 1
+  },
+  {
+   "tipo": "auditório",
+   "janela": 240,
+   "custo_fixo": 519,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "auditório",
+   "janela": 240,
+   "custo_fixo": 519,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "auditório",
+   "janela": 240,
+   "custo_fixo": 519,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 869,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 869,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 869,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 869,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 1056,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 1056,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 1056,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "auditório",
+   "janela": 480,
+   "custo_fixo": 1056,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 944,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 944,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 944,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 944,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 1052,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 1052,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 1052,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 1052,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "sala de aula",
+   "janela": 480,
+   "custo_fixo": 1052,
+   "custo_minuto": 2
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 1006,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 1006,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 1006,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 1006,
+   "custo_minuto": 3
+  },
+  {
+   "tipo": "laboratório",
+   "janela": 480,
+   "custo_fixo": 1006,
+   "custo_minuto": 3
+  }
+ ]
+}

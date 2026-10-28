@@ -6,19 +6,23 @@ from gurobipy import GRB
 from instancia import grupos_identicos, pares_x
 
 
-def resolver(inst, preprocessamento=True, desigualdades=True, simetria=True, limite_tempo=None):
+def resolver(
+    inst, preprocessamento=True, desigualdades=True, simetria=True, limite_tempo=None, threads=None, semente=None
+):
     """Constrói e resolve o modelo; devolve um dicionário com os resultados."""
     I, J, d, T, c, r, e = (inst[chave] for chave in ("I", "J", "d", "T", "c", "r", "e"))
     versao = gp.gurobi.version()
     resultado = {
         "solver": f"Gurobi {versao[0]}.{versao[1]}",
         "status": "não resolvido",
+        "threads": "padrão" if threads is None else str(threads),
         "n_x": None,
         "n_y": None,
         "objetivo": None,
         "limitante": None,
         "gap": None,
         "tempo": None,
+        "nos": None,
         "abertas": [],
         "alocacao": {},
     }
@@ -28,6 +32,10 @@ def resolver(inst, preprocessamento=True, desigualdades=True, simetria=True, lim
         m.Params.MIPGap = 0  # mesma tolerância do SCIP: só para com a otimalidade provada
         if limite_tempo is not None:
             m.Params.TimeLimit = limite_tempo
+        if threads is not None:
+            m.Params.Threads = threads
+        if semente is not None:
+            m.Params.Seed = semente
 
         # Variáveis: y_j = 1 se a sala-dia j é aberta; x_ij = 1 se a atividade i
         # ocorre na sala-dia j. O pré-processamento deixa de criar os x_ij que
@@ -70,6 +78,7 @@ def resolver(inst, preprocessamento=True, desigualdades=True, simetria=True, lim
         resultado["n_x"], resultado["n_y"] = len(x), len(y)
         m.optimize()
         resultado["tempo"] = m.Runtime
+        resultado["nos"] = m.NodeCount
 
         tem_solucao = m.SolCount > 0
         if m.Status == GRB.OPTIMAL:

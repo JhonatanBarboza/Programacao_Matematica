@@ -1,0 +1,21 @@
+Instância: /home/jhonatan/Documentos/6_semestre/Prog_Mat/Trab1/instancias/teste_grande.json (100 atividades, 42 salas-dia)
+15 execuções, limite de 300 s cada; resultados em /home/jhonatan/Documentos/6_semestre/Prog_Mat/Trab1/resultados/experimento.csv
+Set parameter Username
+Set parameter LicenseID to value 2879280
+Academic license - for non-commercial use only - expires 2027-10-28
+[1/15] início 15:49:45 | Gurobi 13.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 2024.0 | tempo 3.6730527877807617 s
+[2/15] início 15:49:49 | SCIP 10.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 1 | limite de tempo (com solução) | objetivo 41209.0 | limitante 41160.63541666667 | gap 0.0011750203281299396 | nós 35546 | tempo 300.000293 s
+[3/15] início 15:54:49 | Gurobi 13.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 2 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 589.0 | tempo 3.296600103378296 s
+[4/15] início 15:54:52 | SCIP 10.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 2 | limite de tempo (com solução) | objetivo 41678.0 | limitante 41164.0 | gap 0.012486638810611213 | nós 42758 | tempo 300.000165 s
+[5/15] início 15:59:52 | Gurobi 13.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 3 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 1.0 | tempo 1.1268579959869385 s
+[6/15] início 15:59:53 | SCIP 10.0 | preprocessamento+desigualdades+simetria | threads 1 | semente 3 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 17057 | tempo 76.996521 s
+[7/15] início 16:01:10 | Gurobi 13.0 | desigualdades+simetria | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 564.0 | tempo 2.8677659034729004 s
+[8/15] início 16:01:13 | SCIP 10.0 | desigualdades+simetria | threads 1 | semente 1 | limite de tempo (com solução) | objetivo 41164.0 | limitante 41123.3125 | gap 0.0009894023007023084 | nós 72216 | tempo 300.000171 s
+[9/15] início 16:06:13 | Gurobi 13.0 | preprocessamento+simetria | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 10482.0 | tempo 15.366376876831055 s
+[10/15] início 16:06:29 | SCIP 10.0 | preprocessamento+simetria | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 71376 | tempo 98.261383 s
+[11/15] início 16:08:07 | Gurobi 13.0 | preprocessamento+desigualdades | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 4833.0 | tempo 10.143464088439941 s
+[12/15] início 16:08:17 | SCIP 10.0 | preprocessamento+desigualdades | threads 1 | semente 1 | limite de tempo (com solução) | objetivo 42190.0 | limitante 41122.29166666667 | gap 0.025964222567848826 | nós 33348 | tempo 300.000265 s
+[13/15] início 16:13:17 | Gurobi 13.0 | nenhum | threads 1 | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 1.0 | tempo 0.2844729423522949 s
+[14/15] início 16:13:18 | SCIP 10.0 | nenhum | threads 1 | semente 1 | limite de tempo (com solução) | objetivo 41169.0 | limitante 41100.489583333336 | gap 0.001666900257422868 | nós 71950 | tempo 300.000206 s
+[15/15] início 16:18:18 | Gurobi 13.0 | preprocessamento+desigualdades+simetria | threads padrão | semente 1 | ótima | objetivo 41164.0 | limitante 41164.0 | gap 0.0 | nós 5291.0 | tempo 6.56476902961731 s
+Experimento concluído.

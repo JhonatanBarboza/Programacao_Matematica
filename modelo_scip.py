@@ -5,14 +5,22 @@ from pyscipopt import Model, quicksum
 from instancia import grupos_identicos, pares_x
 
 
-def resolver(inst, preprocessamento=True, desigualdades=True, simetria=True, limite_tempo=None):
-    """Constrói e resolve o modelo; devolve um dicionário com os resultados."""
+def resolver(
+    inst, preprocessamento=True, desigualdades=True, simetria=True, limite_tempo=None, threads=None, semente=None
+):
+    """Constrói e resolve o modelo; devolve um dicionário com os resultados.
+
+    O SCIP resolve sempre em uma thread, então `threads` é ignorado e só
+    aparece na saída; `semente` desloca as sementes aleatórias do SCIP.
+    """
     I, J, d, T, c, r, e = (inst[chave] for chave in ("I", "J", "d", "T", "c", "r", "e"))
 
     m = Model("alocacao_de_atividades")
     m.hideOutput()  # sem o log do solver
     if limite_tempo is not None:
         m.setParam("limits/time", limite_tempo)
+    if semente is not None:
+        m.setParam("randomization/randomseedshift", semente)
 
     # Variáveis: y_j = 1 se a sala-dia j é aberta; x_ij = 1 se a atividade i
     # ocorre na sala-dia j. O pré-processamento deixa de criar os x_ij que
@@ -63,6 +71,8 @@ def resolver(inst, preprocessamento=True, desigualdades=True, simetria=True, lim
         "limitante": None,
         "gap": None,
         "tempo": m.getSolvingTime(),
+        "nos": m.getNNodes(),
+        "threads": "1 (o SCIP roda em uma thread)",
         "abertas": [],
         "alocacao": {},
     }
