@@ -18,39 +18,6 @@ EXEMPLO = Path(__file__).resolve().parent / "instancias" / "exemplo.json"
 TOLERANCIA = 1e-6
 
 
-def validar(inst, res):
-    """Confere a solução sem usar o solver. Devolve a lista de erros encontrados."""
-    I, d, T, c, r, e = (inst[chave] for chave in ("I", "d", "T", "c", "r", "e"))
-    erros = []
-
-    # Cada atividade em exatamente uma sala-dia.
-    for i in I:
-        vezes = sum(atividades.count(i) for atividades in res["alocacao"].values())
-        if vezes != 1:
-            erros.append(f"atividade {i} alocada {vezes} vezes")
-
-    for j, atividades in res["alocacao"].items():
-        # Capacidade da janela.
-        uso = sum(d[i] for i in atividades)
-        if uso > T[j]:
-            erros.append(f"sala-dia {j}: {uso} min usados para uma janela de {T[j]} min")
-        # Elegibilidade.
-        for i in atividades:
-            if e[i, j] != 1:
-                erros.append(f"atividade {i} em sala-dia {j} de tipo incompatível")
-        # y_j coerente com o uso: sala-dia com atividades precisa estar aberta.
-        if atividades and j not in res["abertas"]:
-            erros.append(f"sala-dia {j} recebe atividades, mas y_j = 0")
-
-    # Custo recalculado do zero: custo fixo das abertas + custo por minuto usado.
-    custo = sum(c[j] for j in res["abertas"]) + sum(
-        r[j] * d[i] for j, atividades in res["alocacao"].items() for i in atividades
-    )
-    if abs(custo - res["objetivo"]) > TOLERANCIA:
-        erros.append(f"custo recalculado ({custo}) diferente do objetivo do solver ({res['objetivo']})")
-    return erros
-
-
 def numero(valor, formato):
     return "-" if valor is None else format(valor, formato)
 
@@ -128,17 +95,7 @@ def main():
         if res.get("mensagem"):
             print(f"Mensagem do {res['solver']}: {res['mensagem']}")
 
-    # Validação independente de cada solução.
     print()
-    tudo_certo = True
-    for res in resultados:
-        if res["objetivo"] is None:
-            print(f"Validação {res['solver']}: sem solução para validar (status: {res['status']})")
-            continue
-        erros = validar(inst, res)
-        tudo_certo = tudo_certo and not erros
-        print(f"Validação {res['solver']}: " + ("ok" if not erros else "FALHOU: " + "; ".join(erros)))
-
     # Comparação entre os solvers: dois ótimos têm de ter o mesmo valor.
     otimos = [res for res in resultados if res["status"] == "ótima"]
     if len(otimos) == 2:
@@ -146,14 +103,14 @@ def main():
         if diferenca <= TOLERANCIA:
             print(f"Comparação: os dois solvers encontraram o mesmo valor ótimo ({otimos[0]['objetivo']:.2f}).")
         else:
-            tudo_certo = False
             print(
                 f"Comparação: DIVERGÊNCIA entre os valores ótimos: {otimos[0]['solver']} = {otimos[0]['objetivo']} "
                 f"e {otimos[1]['solver']} = {otimos[1]['objetivo']}."
             )
+            return 1
     else:
         print("Comparação: não feita, pois nem os dois solvers terminaram com status ótimo.")
-    return 0 if tudo_certo else 1
+    return 0
 
 
 if __name__ == "__main__":

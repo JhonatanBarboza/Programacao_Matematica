@@ -4,7 +4,7 @@ Projeto de Otimização da disciplina SME 0110 - Programação Matemática (ICMC
 
 O trabalho aplica o Problema do Empacotamento (*Bin Packing*) à alocação de atividades de um evento acadêmico em salas. As atividades (palestras, workshops, rodas de conversa e minicursos) são os itens, e as salas-dia (auditório, sala de aula ou laboratório em um dia do evento) são as caixas. Cada sala-dia tem uma janela de funcionamento em minutos, um custo fixo de abertura e um custo por minuto de uso, e cada tipo de atividade só pode ocorrer em certos tipos de sala. O objetivo é alocar todas as atividades com custo total mínimo.
 
-O modelo de programação inteira está descrito no relatório ([Docs/Relatório.pdf](Docs/Relatório.pdf)) e o enunciado do projeto está em [Docs/Descrição.pdf](Docs/Descrição.pdf).
+O modelo de programação inteira está descrito no relatório ([docs/Relatório.pdf](docs/Relatório.pdf)) e o enunciado do projeto está em [docs/Descrição.pdf](docs/Descrição.pdf).
 
 ## Estado atual
 
@@ -17,7 +17,7 @@ O modelo segue as Seções 2.4 e 2.5 do relatório, com três reforços ligados 
 - `instancia.py`: lê e valida o JSON da instância, calcula a elegibilidade entre atividades e salas-dia e verifica as condições necessárias de viabilidade.
 - `modelo_gurobi.py`: modelo resolvido com o Gurobi (gurobipy).
 - `modelo_scip.py`: modelo resolvido com o SCIP (pyscipopt).
-- `main.py`: roda os dois solvers, mostra os resultados lado a lado, confere cada solução de forma independente e compara os valores ótimos.
+- `main.py`: roda os dois solvers, mostra os resultados lado a lado e compara os valores ótimos encontrados.
 - `instancias/exemplo.json`: exemplo ilustrativo do relatório.
 
 ## Como executar
