@@ -12,6 +12,7 @@ from pathlib import Path
 
 import modelo_gurobi
 import modelo_scip
+import bfd
 from instancia import ErroInstancia, carregar, verificar_viabilidade
 
 EXEMPLO = Path(__file__).resolve().parent / "instancias" / "exemplo.json"
@@ -97,6 +98,7 @@ def main():
         modelo.resolver(inst, limite_tempo=args.limite_tempo, threads=args.threads, semente=args.semente, **reforcos)
         for modelo in (modelo_gurobi, modelo_scip)
     ]
+
     imprimir_lado_a_lado(inst, resultados)
     for res in resultados:
         if res.get("mensagem"):
@@ -117,6 +119,11 @@ def main():
             return 1
     else:
         print("Comparação: não feita, pois nem os dois solvers terminaram com status ótimo.")
+
+    print()
+    x, custo = bfd.solver_multi(inst)
+    
+    bfd.print_solucao(inst, x, custo)
     return 0
 
 
