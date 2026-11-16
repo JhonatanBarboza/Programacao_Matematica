@@ -15,18 +15,24 @@ O código lê uma instância de um arquivo JSON e a resolve com dois solvers, Gu
 
 O modelo segue as Seções 2.4 e 2.5 do relatório, com três reforços ligados por padrão: pré-processamento das variáveis, desigualdades válidas `x_ij <= y_j` e quebra de simetria entre salas-dia idênticas.
 
+O código também resolve o problema com a heurística BFD (*Best-Fit Decreasing*), que o `main.py` executa depois dos solvers e compara com o valor ótimo encontrado por eles.
+
 ## Arquivos
 
 - `instancia.py`: lê e valida o JSON da instância, calcula a elegibilidade entre atividades e salas-dia e verifica as condições necessárias de viabilidade.
 - `modelo_gurobi.py`: modelo resolvido com o Gurobi (gurobipy).
 - `modelo_scip.py`: modelo resolvido com o SCIP (pyscipopt).
 - `main.py`: roda os dois solvers, mostra os resultados lado a lado e compara os valores ótimos encontrados.
+- `bfd.py`: heurística BFD adaptada ao problema, com as regras de abertura de sala-dia `tempo` e `absoluto` e as ordens de atividades `duracao` e `restrita`.
+- `verificar_bfd.py`: validador independente das soluções do BFD, teste com instâncias aleatórias, comparação pareada das configurações e teste de escalabilidade.
 - `gerar_instancia.py`: gera uma instância sintética a partir de uma solução viável de referência (solução plantada) e imprime suas estatísticas.
 - `executar_experimento.py`: roda o experimento na instância grande e grava uma linha por execução em `resultados/experimento.csv`.
 - `instancias/exemplo.json`: exemplo ilustrativo do relatório.
 - `instancias/teste_grande.json`: instância do experimento.
 - `instancias/LEIAME.md`: como a instância grande foi gerada e escolhida.
 - `resultados/experimento.csv` e `resultados/experimento.log`: resultados e log do experimento.
+- `resultados/bfd.csv`: resultados do BFD por instância e configuração, gerado pelo `verificar_bfd.py`.
+- `resultados/cache_otimos.json`: ótimos do SCIP para as instâncias aleatórias, usados como cache pelo `verificar_bfd.py`.
 - `resultados/piloto/piloto.csv`: resultados do piloto que escolheu a instância grande (o script do piloto não faz mais parte do projeto).
 
 ## Como executar
@@ -53,8 +59,17 @@ Opções:
 - `--limite-tempo SEGUNDOS`: limite de tempo por solver (sem limite por padrão).
 - `--threads N`: número de threads do Gurobi (padrão do solver se omitido). O SCIP roda sempre em uma thread.
 - `--semente S`: semente aleatória dos dois solvers (`Seed` no Gurobi, `randomization/randomseedshift` no SCIP).
+- `--bfd-completo`: o BFD usa as duas ordens (`duracao` e `restrita`) com as duas regras de abertura (`tempo` e `absoluto`) e devolve a melhor solução. Sem a opção, usa só a ordem `duracao`.
 
 O `gurobipy` instalado pelo pip traz uma licença restrita (até 2000 variáveis e 2000 restrições), suficiente para o exemplo, mas não para `instancias/teste_grande.json`, que exige uma licença completa (por exemplo, a acadêmica).
+
+Para validar o BFD (validador independente, 400 instâncias aleatórias comparadas com o ótimo do SCIP, casos de borda e escalabilidade) e regenerar `resultados/bfd.csv`:
+
+```bash
+.venv/bin/python verificar_bfd.py
+```
+
+Leva alguns minutos (cerca de 2,5 min com o cache e cerca de 7 min sem ele), porque o SCIP resolve as instâncias aleatórias. Os ótimos ficam em `resultados/cache_otimos.json`, que evita refazer essa etapa nas execuções seguintes.
 
 ## Instância grande e experimento
 

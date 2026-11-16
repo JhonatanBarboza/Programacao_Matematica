@@ -8,6 +8,7 @@ Sem caminho, usa instancias/exemplo.json (exemplo ilustrativo do relatório).
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 import modelo_gurobi
@@ -63,6 +64,8 @@ def main():
     ap.add_argument("--limite-tempo", type=float, default=None, help="limite de tempo por solver, em segundos")
     ap.add_argument("--threads", type=int, default=None, help="threads do Gurobi (o SCIP usa uma thread)")
     ap.add_argument("--semente", type=int, default=None, help="semente aleatória dos dois solvers")
+    ap.add_argument("--bfd-completo", action="store_true",
+                    help="BFD testa também a ordem 'restrita' (menos salas-dia elegíveis primeiro)")
     args = ap.parse_args()
 
     try:
@@ -121,9 +124,20 @@ def main():
         print("Comparação: não feita, pois nem os dois solvers terminaram com status ótimo.")
 
     print()
-    x, custo = bfd.solver_multi(inst)
-    
-    bfd.print_solucao(inst, x, custo)
+    ordens = ("duracao", "restrita") if args.bfd_completo else ("duracao",)
+    t0 = time.perf_counter()
+    try:
+        x, custo = bfd.solver_multi(inst, ordens=ordens)
+    except bfd.SemSolucaoBFD as erro:
+        print(f"BFD: não encontrou solução viável ({erro}).")
+    else:
+        tempo = time.perf_counter() - t0
+        bfd.print_solucao(inst, x, custo, tempo=tempo)
+        if otimos:
+            ref = otimos[0]["objetivo"]
+            print(f"\nGap do BFD em relação ao ótimo ({ref:.2f}): {100 * (custo - ref) / ref:.2f}%")
+        else:
+            print("\nGap do BFD: não calculado, pois nenhum solver terminou com status ótimo.")
     return 0
 
 
